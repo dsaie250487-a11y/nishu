@@ -1,0 +1,287 @@
+:root {
+    --primary-color: #d4af37; /* Royal Gold */
+    --secondary-color: #043927; /* Emerald Green */
+    --accent-color: #f1ebd3; /* Pale Cream */
+    --text-color: #1a1a1a;
+    --card-front: #d4af37;
+    --card-inside: #ffffff;
+    --glass-bg: rgba(255, 255, 255, 0.4);
+    --shadow: 0 15px 45px rgba(0, 0, 0, 0.15);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Cormorant Garamond', serif;
+    background: url('royal_bg.png') no-repeat center center fixed;
+    background-size: cover;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    color: var(--text-color);
+}
+
+.container {
+    width: 100%;
+    max-width: 600px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+    position: relative;
+    z-index: 20;
+}
+
+/* --- Royal Glass Controls --- */
+.controls {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    padding: 1.2rem;
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.input-group label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--secondary-color);
+    letter-spacing: 1px;
+}
+
+input[type="text"], input[type="date"] {
+    background: rgba(255, 255, 255, 0.8);
+    border: 1px solid var(--primary-color);
+    padding: 6px 12px;
+    border-radius: 5px;
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+}
+
+/* --- Card Styling (Royal Overhaul) --- */
+.card-wrapper {
+    perspective: 1500px;
+    width: 340px;
+    height: 480px;
+}
+
+.card {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 1.2s cubic-bezier(0.19, 1, 0.22, 1);
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    border-radius: 10px;
+}
+
+.card.open {
+    transform: rotateY(-170deg) scale(0.95);
+}
+
+.card-face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border-radius: 10px;
+    padding: 2.5rem;
+    text-align: center;
+    border: 5px double var(--primary-color);
+    backdrop-filter: blur(10px); /* Add blur for transparency clarity */
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.front {
+    background: linear-gradient(135deg, rgba(212, 175, 55, 0.7) 0%, rgba(184, 134, 11, 0.7) 100%);
+    color: white;
+    z-index: 2;
+}
+
+.front .gift-icon {
+    font-size: 6rem;
+    margin-bottom: 1.5rem;
+    animation: float 4s ease-in-out infinite;
+    filter: drop-shadow(0 0 10px rgba(255,255,255,0.5));
+}
+
+.front h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    letter-spacing: 2px;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+.inside {
+    background-color: rgba(255, 255, 255, 0.6);
+    transform: rotateY(180deg);
+    z-index: 1;
+}
+
+.happy-bday {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 2.8rem;
+    color: var(--secondary-color);
+    margin-bottom: 1rem;
+}
+
+.recipient-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem;
+    color: var(--primary-color);
+    border-bottom: 2px solid var(--primary-color);
+    display: inline-block;
+    padding-bottom: 5px;
+}
+
+.message {
+    font-size: 1.2rem;
+    line-height: 1.5;
+    margin-top: 1.5rem;
+    color: var(--secondary-color);
+}
+
+/* --- Atmospheric Effects --- */
+.background-effects {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -2;
+    pointer-events: none;
+}
+
+.waterfall-mist {
+    position: absolute;
+    top: 0;
+    right: 20%;
+    width: 30%;
+    height: 100%;
+    background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,0.2) 50%, rgba(255,255,255,0));
+    filter: blur(40px);
+    animation: mistFlow 8s linear infinite;
+}
+
+@keyframes mistFlow {
+    from { transform: translateY(-100%); }
+    to { transform: translateY(100%); }
+}
+
+/* --- Aesthetic Butterflies --- */
+.butterfly-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 30;
+    pointer-events: none;
+}
+
+.butterfly {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    transform-style: preserve-3d;
+}
+
+.wing {
+    position: absolute;
+    width: 20px;
+    height: 30px;
+    background: rgba(212, 175, 55, 0.8);
+    border-radius: 50% 50% 0 50%;
+    transform-origin: right center;
+    animation: flap 0.2s ease-in-out infinite alternate;
+}
+
+.wing.right {
+    left: 20px;
+    border-radius: 50% 50% 50% 0;
+    transform-origin: left center;
+}
+
+@keyframes flap {
+    from { transform: rotateY(0deg); }
+    to { transform: rotateY(70deg); }
+}
+
+/* --- Immersive Layers --- */
+.extra-content {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 5;
+    opacity: 0;
+    transition: all 2s;
+    pointer-events: none;
+}
+
+.extra-content.vibrant {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.carousel-section { position: absolute; right: 8%; top: 50%; transform: translateY(-50%); width: 250px; }
+.tree-section { position: absolute; left: 8%; bottom: 0; width: 350px; }
+
+.section-title {
+    font-family: 'Playfair Display', serif;
+    color: var(--primary-color);
+    text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+.btn-primary {
+    background: var(--primary-color);
+    border: none;
+    padding: 12px 25px;
+    color: white;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    border-radius: 5px;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+    transition: 0.3s;
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(212, 175, 55, 0.6);
+}
+
+.hidden { display: none !important; }
+
+/* Responsive */
+@media (max-width: 1100px) {
+    body { overflow-y: auto; }
+    .extra-content { position: relative; height: auto; padding: 5rem 0; opacity: 1; display: flex; flex-direction: column; align-items: center; gap: 4rem; pointer-events: all; }
+    .carousel-section, .tree-section { position: relative; width: 100%; left: unset; right: unset; top: unset; transform: unset; }
+}

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Royal Birthday Celebration 👑</title>
+    <!-- Google Fonts: Playfair Display for Titles and Cormorant Garamond for Text -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Confetti Library -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+    <div id="backgroundEffects" class="background-effects">
+        <div class="waterfall-mist"></div>
+    </div>
+    <div id="butterflyContainer" class="butterfly-container"></div>
+
+    <div class="container">
+        <!-- Settings/Customization Panel -->
+        <div class="controls glass">
+            <div class="input-group">
+                <label for="nameInput">Recipient's Name:</label>
+                <input type="text" id="nameInput" placeholder="Enter name here..." maxlength="20">
+            </div>
+            <div class="input-group">
+                <label for="birthDate">Birth Date:</label>
+                <input type="date" id="birthDate">
+            </div>
+            <div class="input-group">
+                <label for="wishNote">Wish/Note:</label>
+                <input type="text" id="wishNote" placeholder="A special wish..." maxlength="50">
+            </div>
+        </div>
+
+        <!-- Birthday Card -->
+        <div class="card-wrapper">
+            <div class="card" id="birthdayCard">
+                <!-- Front Page -->
+                <div class="card-face front">
+                    <div class="gift-icon">🎁</div>
+                    <h1>Click to Open</h1>
+                    <p class="instruction">Tap to reveal your surprise!</p>
+                </div>
+
+                <!-- Inside Page -->
+                <div class="card-face inside">
+                    <div class="content">
+                        <h2 class="happy-bday">Happy Birthday!</h2>
+                        <h1 id="displayName" class="recipient-name">[Name]</h1>
+                        <p class="message">Wishing you lots of happiness and success in everything you do!</p>
+                        <div class="decorations">✨ 🎈 🍰 🎈 ✨</div>
+                        <button id="replayBtn" class="btn-primary">Replay Surpise 🔄</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Background components revealed after opening -->
+    <div id="extraContent" class="extra-content hidden blurred">
+        <!-- 3D Carousel Section -->
+        <section class="carousel-section">
+            <h2 class="section-title">Memory Carousel</h2>
+            <div class="carousel-container">
+                <div class="carousel-3d" id="carousel3d">
+                    <div class="carousel-item" style="--i:1;"><img src="gift_boxes.png" alt="Gift"></div>
+                    <div class="carousel-item" style="--i:2;"><img src="memory_photo_1.png" alt="Memory 1"></div>
+                    <div class="carousel-item" style="--i:3;"><img src="memory_photo_2.png" alt="Memory 2"></div>
+                    <div class="carousel-item" style="--i:4;"><img src="https://images.unsplash.com/photo-1530103862676-fa8c9d3433b9?q=80&w=400&auto=format&fit=crop" alt="Party"></div>
+                    <div class="carousel-item" style="--i:5;"><img src="https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?q=80&w=400&auto=format&fit=crop" alt="Cake"></div>
+                    <div class="carousel-item" style="--i:6;"><img src="https://images.unsplash.com/photo-1513151233558-d860c5398176?q=80&w=400&auto=format&fit=crop" alt="Decoration"></div>
+                </div>
+            </div>
+            <p class="carousel-hint">Drag to spin! 🎡</p>
+        </section>
+
+        <!-- Photo Tree Section -->
+        <section class="tree-section">
+            <h2 class="section-title">The Wish Tree</h2>
+            <div class="photo-tree" id="photoTree">
+                <div class="tree-trunk"></div>
+                <div class="leaf leaf-1" style="--top: 10%; --left: 40%;"><img src="memory_photo_1.png"></div>
+                <div class="leaf leaf-2" style="--top: 25%; --left: 70%;"><img src="memory_photo_2.png"></div>
+                <div class="leaf leaf-3" style="--top: 40%; --left: 20%;"><img src="gift_boxes.png"></div>
+                <div class="leaf leaf-4" style="--top: 60%; --left: 60%;"><img src="https://images.unsplash.com/photo-1533294160622-d5fece3e080d?q=80&w=400&auto=format&fit=crop"></div>
+                <div class="leaf leaf-5" style="--top: 80%; --left: 30%;"><img src="https://images.unsplash.com/photo-1558636508-e0473ce478f6?q=80&w=400&auto=format&fit=crop"></div>
+            </div>
+        </section>
+
+        <!-- Wish Wall -->
+        <section class="wish-wall glass">
+            <p id="displayWish">"Wishing you a year filled with magic and joy!"</p>
+        </section>
+    </div>
+
+    <!-- Background Music (Hidden) -->
+    <audio id="bgMusic" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <script src="main.js"></script>
+</body>
+</html>
